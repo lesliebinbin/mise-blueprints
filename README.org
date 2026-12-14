@@ -14,6 +14,7 @@ one published branch; =master= is documentation only and is not a template.
 | Triton and CUDA examples | =triton-ext/v0.0.1= |
 | PhysX 5 CMake program | =physx-cmake/v0.0.1= |
 | GLFW OpenGL window (CMake and vcpkg) | =glfw-cmake/v0.0.1= |
+| Vulkan Hello Triangle (CMake and Slang) | =vulkan-cmake/v0.0.1= |
 
 * Repository layout
 
