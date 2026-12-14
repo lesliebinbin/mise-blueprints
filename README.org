@@ -1,0 +1,16 @@
+#+title: GLFW CMake Copier Template
+
+This blueprint generates a mise-managed C++17 OpenGL window using GLFW,
+Ninja, and a vcpkg manifest. Generate from a local mise-blueprints checkout:
+
+#+begin_src sh
+copier copy --defaults --vcs-ref glfw-cmake/v0.0.1 . ../my-glfw-window
+cd ../my-glfw-window
+mise install
+mise setup
+mise check
+mise start
+#+end_src
+
+Use =answers.yml.example= for non-interactive customization. See the
+generated project's =README.org= for host prerequisites and task details.
