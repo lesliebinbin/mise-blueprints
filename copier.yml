@@ -5,7 +5,7 @@ _answers_file: .copier-answers.yml
 project_name:
   type: str
   help: Human-readable project name
-  default: My GLFW Window
+  default: My Vulkan App
 
 project_slug:
   type: str

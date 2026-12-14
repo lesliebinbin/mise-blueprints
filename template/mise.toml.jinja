@@ -1,18 +1,13 @@
 [tasks.setup]
-description = "Configure the debug build and install GLFW through vcpkg"
+description = "Configure the debug build"
 run = "cmake --preset dev"
 
 [tasks.build]
-description = "Compile the window example"
+description = "Compile the Vulkan application"
 depends = ["setup"]
 run = "cmake --build --preset dev"
 
-[tasks.check]
-description = "Create an OpenGL context, draw one frame, and exit"
-depends = ["build"]
-run = "./build/{{ project_slug }} --once"
-
 [tasks.start]
-description = "Open the interactive window"
+description = "Run the Vulkan application"
 depends = ["build"]
-run = "./build/{{ project_slug }}"
+run = "cd build/{{ project_slug }} && ./{{ project_slug }}"
