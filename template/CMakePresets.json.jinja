@@ -1,0 +1,25 @@
+{
+  "version": 3,
+  "configurePresets": [
+    {
+      "name": "dev",
+      "generator": "Ninja",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "binaryDir": "${sourceDir}/build",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON",
+        "CMAKE_PREFIX_PATH": "{{ gcc_prefix }}",
+        "CMAKE_C_COMPILER": "{{ gcc_prefix }}/bin/gcc",
+        "CMAKE_CXX_COMPILER": "{{ gcc_prefix }}/bin/g++",
+        "CMAKE_BUILD_RPATH": "{{ gcc_prefix }}/lib64"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "dev",
+      "configurePreset": "dev"
+    }
+  ]
+}

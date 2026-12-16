@@ -1,18 +1,26 @@
 #+title: {{ project_name }}
 
-This C++17 example creates a 960×640 GLFW window and clears it to blue.
-Edit =src/main.cpp= to change what it draws.
+* Run the example
+This Linux tutorial draws a triangle using Vulkan 1.3 dynamic rendering, GLFW and Slang. Use a graphical session with a Vulkan driver and a graphics queue that can present to the window.
 
-On Linux, supply a C++ compiler, CMake 3.21+, Ninja, OpenGL development
-headers, and the host build tools required by the vcpkg GLFW/X11 ports.
-Set =VCPKG_ROOT= to your bootstrapped vcpkg checkout. The =dev= CMake
-preset uses its toolchain and installs GLFW into =build/vcpkg_installed/=.
-Running the example requires an OpenGL-capable X11 or XWayland display.
+Install GCC with libstdc++ module sources (tested with 16.2), CMake 4.2.x, Ninja, GLFW development files, and Vulkan SDK 1.4.335+ with Vulkan-Hpp, validation layers, slangc and glslangValidator. Source the SDK environment and set VCPKG_ROOT to a bootstrapped vcpkg checkout. The preset expects GCC under ={{ gcc_prefix }}= with runtime libraries in lib64. CMake's experimental import-std opt-in is version specific. Mise runs tasks; these prerequisites are host supplied.
 
 #+begin_src sh
+mise trust
 mise install
-mise setup  # configure and resolve dependencies
-mise build  # compile without opening a window
-mise check  # draw one frame on the desktop and exit
-mise start  # keep drawing until you close the window
+mise setup  # configure and verify import std support
+mise build  # compile shaders, modules and executable
+mise check  # present one frame and exit
+mise start  # run until the window closes
+mise clean  # remove build outputs
 #+end_src
+
+* Follow a frame
+1. Start in =src/main.cpp= and follow =app::run= in =src/renderer.cppm=. Window and Vulkan objects are local owners. Reverse destruction keeps the window alive until its surface is gone.
+2. Read =context.cppm= for instance creation, diagnostics and device lifetime. =capabilities.cppm= explains device rejection with std::expected and reuses the selected queue index. To omit validation layers, run =cmake --preset dev -DAPP_ENABLE_DIAGNOSTICS=OFF=, then =mise check=. Restore with ON. Required checks stay active.
+3. In =renderer.cppm= follow drawFrame: wait, acquire an image, record commands, submit, then present. The fixed-size example serializes frames for clarity. An invalidated swapchain ends the demo rather than rebuilding it.
+4. Edit =resource/shaders/triangle.slang= to change a vertex color, then run =mise start=. The active pipeline in =triangle.cppm= uses vertMain and fragMain from slang.spv. The GLSL pair is compiled for comparison. =resources.cppm= resolves shaders beside the executable via /proc/self/exe.
+5. Add module files to the CXX_MODULES file set in =src/CMakeLists.txt=. The root configuration owns dependency discovery and CMake/VulkanCppModule.cmake bridges the SDK module rename.
+
+* Credits
+Adapted and reorganized from Khronos Vulkan-Tutorial chapter 15 and shader set 09. Triangle source and GLSL: Alexander Overvoorde (2023) and The Khronos Group, Inc. (2023–2026), CC0-1.0. Slang and supporting tutorial files: The Khronos Group, Inc., Apache-2.0. FindVulkan includes Holochip updates under BSD-3-Clause. See LICENSES/.

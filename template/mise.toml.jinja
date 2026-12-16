@@ -1,13 +1,18 @@
 [tasks.setup]
-description = "Configure the debug build"
 run = "cmake --preset dev"
 
 [tasks.build]
-description = "Compile the Vulkan application"
 depends = ["setup"]
 run = "cmake --build --preset dev"
 
-[tasks.start]
-description = "Run the Vulkan application"
+[tasks.check]
+description = "Present one frame, then exit (requires a display)"
 depends = ["build"]
-run = "cd build/{{ project_slug }} && ./{{ project_slug }}"
+run = "./build/{{ project_slug }}/{{ project_slug }} --one-frame"
+
+[tasks.start]
+depends = ["build"]
+run = "./build/{{ project_slug }}/{{ project_slug }}"
+
+[tasks.clean]
+run = "cmake --build --preset dev --target clean"

@@ -1,16 +1,14 @@
-#+title: GLFW CMake Copier Template
+#+title: Vulkan C++23 Hello Triangle blueprint
 
-This blueprint generates a mise-managed C++17 OpenGL window using GLFW,
-Ninja, and a vcpkg manifest. Generate from a local mise-blueprints checkout:
+Render this standalone Copier 9 template from the published branch:
 
 #+begin_src sh
-copier copy --defaults --vcs-ref glfw-cmake/v0.0.1 . ../my-glfw-window
-cd ../my-glfw-window
+copier copy --defaults --vcs-ref vulkan-cmake/v0.0.2 https://github.com/lesliebinbin/mise-blueprints.git ./my-vulkan-app
+cd my-vulkan-app
+mise trust
 mise install
-mise setup
 mise check
 mise start
 #+end_src
 
-Use =answers.yml.example= for non-interactive customization. See the
-generated project's =README.org= for host prerequisites and task details.
+See =answers.yml.example= for all inputs and =template/README.org.jinja= for host prerequisites and the guided walkthrough. The slug names the executable. The GCC prefix uses CMake preset syntax.

@@ -15,3 +15,8 @@ project_slug:
     {% if not (project_slug | regex_search('^[a-z][a-z0-9-]*$')) %}
     Use lowercase letters, digits, and hyphens; start with a letter.
     {% endif %}
+
+gcc_prefix:
+  type: str
+  help: GCC installation prefix (CMake preset syntax)
+  default: "$env{HOME}/local"

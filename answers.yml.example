@@ -1,2 +1,3 @@
-project_name: My GLFW Window
-project_slug: my-glfw-window
+project_name: My Vulkan App
+project_slug: my-vulkan-app
+gcc_prefix: "$env{HOME}/local"
