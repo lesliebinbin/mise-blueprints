@@ -3,7 +3,7 @@
 Render this standalone Copier 9 template from the published branch:
 
 #+begin_src sh
-copier copy --defaults --vcs-ref vulkan-cmake/v0.0.2 https://github.com/lesliebinbin/mise-blueprints.git ./my-vulkan-app
+copier copy --defaults --vcs-ref vulkan-cmake/v0.0.1 https://github.com/lesliebinbin/mise-blueprints.git ./my-vulkan-app
 cd my-vulkan-app
 mise trust
 mise install
